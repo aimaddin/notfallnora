@@ -1,7 +1,7 @@
-@font-face{font-family:"Lora";font-weight:400;font-style:normal;font-display:swap;src:url(Lora-400.ttf) format("truetype")}
-@font-face{font-family:"Lora";font-weight:400;font-style:italic;font-display:swap;src:url(Lora-400-italic.ttf) format("truetype")}
-@font-face{font-family:"Lora";font-weight:600;font-style:normal;font-display:swap;src:url(Lora-600.ttf) format("truetype")}
-@font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:swap;src:url(Playfair-500.ttf) format("truetype")}
+@font-face{font-family:"Lora";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/Lora-400.ttf) format("truetype")}
+@font-face{font-family:"Lora";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/Lora-400-italic.ttf) format("truetype")}
+@font-face{font-family:"Lora";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/Lora-600.ttf) format("truetype")}
+@font-face{font-family:"Playfair Display";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/Playfair-500.ttf) format("truetype")}
 
 :root{
   --gruen:#4A5A3A; --gruen-dunkel:#333F27; --gold:#C8963E; --gold-hell:#EBD3A6;
@@ -160,3 +160,41 @@ section[id]{scroll-margin-top:76px}
 .buch span{font-size:15px;line-height:1.45}
 .buch em{font-style:normal;font-weight:600;color:var(--gruen)}
 @media (max-width:560px){.buecher{gap:10px}.buch{padding:10px}.buch strong{font-size:16px}.buch span{font-size:14px}}
+
+/* Produkte-Menü (Aufklappliste „Noras Vorsorge-Helfer“) – wie bei Opa Walter, gebaut von werkzeuge/navigation.py */
+.menue-liste .produkte{position:relative}
+.produkte-knopf{display:inline-flex;align-items:center;gap:6px;font:600 16px "Lora",Georgia,serif;color:#22291b;background:var(--gold);border:0;border-radius:99px;padding:8px 14px 8px 16px;margin-right:8px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.produkte-knopf:hover,.produkte.offen .produkte-knopf{background:#D6A85A}
+.produkte-knopf:focus-visible{outline:3px solid var(--creme);outline-offset:2px}
+.produkte-knopf svg{width:18px;height:18px;transition:transform .2s}
+.produkte.offen .produkte-knopf svg{transform:rotate(180deg)}
+.produkte.aktiv .produkte-knopf{box-shadow:0 0 0 2px var(--gold-hell)}
+.produkte-tafel{position:absolute;left:0;top:calc(100% + 10px);width:420px;background:var(--creme);color:var(--tinte);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.3);padding:10px;z-index:60}
+.js .produkte-tafel{display:none}
+.js .produkte.offen .produkte-tafel{display:block}
+@media (hover:hover) and (min-width:1061px){.js .produkte:hover .produkte-tafel{display:block}.produkte:hover .produkte-knopf svg{transform:rotate(180deg)}}
+.produkte-tafel::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.produkte-tafel ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.menue-liste .produkte-tafel a{display:flex;align-items:center;gap:14px;padding:9px 10px;border-radius:10px;color:var(--tinte);white-space:normal;font-size:16px}
+.menue-liste .produkte-tafel a:hover,.menue-liste .produkte-tafel a:focus-visible{background:var(--papier);color:var(--tinte)}
+.menue-liste .produkte-tafel a[aria-current="page"]{background:var(--papier);box-shadow:inset 3px 0 0 var(--gold);border-radius:10px}
+.produkte-tafel img{width:52px;height:auto;flex:none;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.produkte-tafel span{display:grid;gap:2px}
+.produkte-tafel strong{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:18px;color:var(--gruen);line-height:1.2}
+.produkte-tafel em{font:600 11px "Lora",Georgia,serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#22291b;background:var(--gold-hell);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.produkte-tafel small{font-size:14px;color:var(--grau);line-height:1.35}
+.menue-liste .produkte-tafel .tipp{display:block;margin:6px 4px 2px;padding:10px 12px;border-top:1px solid var(--linie);border-radius:0;font-size:15px;font-weight:600;color:var(--gruen)}
+.menue-liste .produkte-tafel .tipp:hover{background:transparent;text-decoration:underline}
+@media (max-width:1060px){
+  .produkte-knopf{width:100%;justify-content:space-between;margin:10px 0 6px;padding:12px 18px;font-size:18px}
+  .produkte-tafel{position:static;width:auto;box-shadow:none;padding:4px 0 8px;background:transparent;color:inherit}
+  .produkte-tafel::before{display:none}
+  .menue-liste .produkte-tafel a{color:#EFE8D8;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;padding:10px 4px}
+  .menue-liste .produkte-tafel a:hover{background:rgba(255,255,255,.06);color:#fff}
+  .menue-liste .produkte-tafel a[aria-current="page"]{background:transparent;box-shadow:inset 3px 0 0 var(--gold);padding-left:12px}
+  .produkte-tafel strong{color:var(--gold-hell)}
+  .produkte-tafel small{color:#CFC8B6}
+  .produkte-tafel img{width:44px}
+  .menue-liste .produkte-tafel .tipp{color:var(--gold-hell);border-top:0;margin:4px 0 0;padding:10px 4px}
+}
+@media (max-width:1060px){.js .leiste.offen .menue{max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain}}
